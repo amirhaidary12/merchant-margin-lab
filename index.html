@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free, private, open-source unit economics calculator for online merchants. Estimate order profitability, ad costs and monthly break-even.">
+<title>Merchant Margin Lab — Unit economics</title>
+<link rel="stylesheet" href="style.css">
+<script src="margin.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">M</span><span>Merchant Margin Lab</span></div><div class="top-right"><span class="privacy">Local calculation · no signup</span><label for="currency" class="sr">Currency</label><select id="currency"><option>CAD</option><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">UNIT ECONOMICS</p><h1>Know what an order earns.</h1><p class="lead">Model product costs, payment fees and advertising before spending your budget.</p></div><button id="reset" class="secondary" type="button">Reset example</button></section>
+<div class="layout">
+<form id="inputs" class="panel inputs" novalidate>
+<div class="panel-heading"><h2>Order assumptions</h2><p>Amounts are per order unless noted.</p></div>
+<fieldset><legend>Revenue</legend><div class="fields">
+<label>Product selling price<input id="price" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label>
+<label>Shipping charged to customer<input id="shippingRevenue" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>Product &amp; fulfilment</legend><div class="fields">
+<label>Product cost<input id="productCost" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label>
+<label>Shipping cost<input id="shippingCost" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label>
+<label>Packaging cost<input id="packaging" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label>
+<label>Returns / refunds reserve<input id="returnReserve" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>Payment &amp; acquisition</legend><div class="fields">
+<label>Payment fee (%)<input id="feePercent" type="number" min="0" max="100" step="0.01" inputmode="decimal"></label>
+<label>Fixed payment fee<input id="feeFixed" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label>
+<label>Ad cost per order (CPA)<input id="adCost" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>Monthly scenario</legend><div class="fields">
+<label>Monthly orders<input id="monthlyOrders" type="number" min="0" max="1000000000" step="1" inputmode="numeric"></label>
+<label>Monthly fixed expenses<input id="monthlyFixed" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal"></label>
+<label>Target net margin (%)<input id="targetMargin" type="number" min="0" max="100" step="0.01" inputmode="decimal"></label></div></fieldset>
+<p id="error" role="alert" hidden></p>
+</form>
+<section class="results" id="results" aria-label="Profitability results" aria-live="polite">
+<div class="hero panel"><div class="hero-label">Contribution per order</div><div id="contribution" class="hero-number">—</div><div id="status" class="status">—</div><div class="hero-grid"><div><span>Contribution margin</span><strong id="margin">—</strong></div><div><span>Estimated monthly profit</span><strong id="monthlyProfit">—</strong></div></div></div>
+<div class="panel breakdown"><div class="panel-heading"><h2>Where the revenue goes</h2><p>Per-order cost breakdown</p></div><div id="bar" class="bar" aria-hidden="true"></div><div id="breakdown"></div></div>
+<div class="panel"><div class="panel-heading"><h2>Advertising guardrails</h2><p>Know the cost per acquisition your economics can support.</p></div><dl class="metrics">
+<div><dt>Break-even CPA <small>Before fixed expenses</small></dt><dd id="breakEvenCPA">—</dd></div>
+<div><dt>Break-even ROAS <small>Before fixed expenses</small></dt><dd id="breakEvenROAS">—</dd></div>
+<div><dt>Full-cost break-even CPA</dt><dd id="fullCostCPA">—</dd></div>
+<div><dt>CPA for target net margin</dt><dd id="targetCPA">—</dd></div>
+<div><dt>Scenario ROAS</dt><dd id="actualROAS">—</dd></div></dl><p class="note" id="adNote"></p></div>
+<div class="panel"><div class="panel-heading"><h2>Monthly outlook</h2><p>At your assumed order volume.</p></div><dl class="metrics"><div><dt>Revenue</dt><dd id="monthlyRevenue">—</dd></div><div><dt>Variable expenses</dt><dd id="monthlyVariableCost">—</dd></div><div><dt>Fixed expenses</dt><dd id="fixedExpenses">—</dd></div><div><dt>Estimated net margin</dt><dd id="monthlyMargin">—</dd></div><div><dt>Orders to cover fixed expenses</dt><dd id="breakEvenOrders">—</dd></div></dl></div>
+<button id="export" class="primary" type="button">Export scenario CSV <span aria-hidden="true">↓</span></button>
+</section>
+</div>
+<details class="assumptions"><summary>Model assumptions and limitations</summary><p>The payment percentage applies to product plus shipping revenue; taxes are excluded. The returns reserve is an estimated net cost per order, not a refund-rate forecast. Monthly profit deducts fixed costs from contribution. Currency selection only changes the display label; it does not convert values. All calculations assume constant costs and average orders; actual fees, taxes, returns, and advertising performance may differ.</p></details>
+</main><footer>Merchant Margin Lab · Open-source calculator · No data is sent to a server.</footer>
+</body>
+</html>
